@@ -29,7 +29,7 @@ prove that secrets in unknown formats are absent.
 | Private keys | Only `tests/fixtures/c2pa/pki/test_signer_key.pem` and `untrusted_signer_key.pem` | Generated test-only keys, documented in that folder's README; they protect nothing. Accepted. GitHub secret scanning may flag them. |
 | `.env`, dataset text, weights | No `.env`, `data/raid`, `models/`, `train.csv` or `*.safetensors` path in history; the only historical `data/` files are three early project lexicons | Pass |
 | Evaluation artifacts | IDs, labels, hashes, scores and metrics only; no RAID raw text | Pass |
-| Author email | 89 commits carry `ryan.j.bush0@gmail.com` | Already public in commit metadata of `RyanJBush/relay` and `RyanJBush/project-14-earthquake-explorer`. Not a new disclosure; history not rewritten. |
+| Author email | 89 commits carry `ryan.j.bush0@gmail.com` | Already public in commit metadata of `RyanJBush/relay` and `RyanJBush/Gods-Eye-View-3D-Geospatial-Intelligence` (formerly `project-14-earthquake-explorer`). Not a new disclosure; history not rewritten. |
 | Local paths | Windows username and project/temp paths in receipts and `docs/decisions.md` | No secret value. Retained so frozen evidence stays byte-identical. |
 | Third-party emails | Package-maintainer addresses inside saved PyPI/OSV metadata | Public package metadata. Accepted. |
 | IPv4-like strings | Version numbers and `192.0.2.1` (documentation range) | Pass |
