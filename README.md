@@ -1,5 +1,7 @@
 # Litmus
 
+**AI-Generated Content Detection and Authenticity Analyzer**
+
 > **Release security status:** The 2026-11-02 advisory audit found unresolved
 > dependency matches. This public repository is a local review candidate, not a
 > security-cleared stable release. See [release readiness](docs/RELEASE-READINESS.md)
@@ -12,7 +14,9 @@
 **A local evidence workbench for text-origin signals, writing patterns, and image
 Content Credentials.** Upload a file, choose checks, inspect their reasons and
 limitations, and export the original structured report. Litmus does not assign
-an "AI percentage" or establish who authored a file.
+an "AI percentage" or establish who authored a file. Statistical text-origin
+signals, writing-pattern observations and cryptographic provenance evidence are
+reported separately and are never combined into one authorship probability.
 
 The engineering focus is traceability: exact-configuration calibration, grouped
 held-out evaluation, explicit failure accounting, bounded native work, and
