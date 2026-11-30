@@ -1,0 +1,359 @@
+{
+  "profile": "candidate",
+  "retrieved_utc": "2026-11-30T20:35:30.989857+00:00",
+  "source": "https://api.osv.dev/v1/querybatch",
+  "python": "3.13.5",
+  "platform": "Windows",
+  "packages": [
+    {
+      "name": "annotated-doc",
+      "installed": "0.0.7",
+      "queried": "0.0.7",
+      "path": "optional models",
+      "matches": []
+    },
+    {
+      "name": "annotated-types",
+      "installed": "0.8.0",
+      "queried": "0.8.0",
+      "path": "optional models",
+      "matches": []
+    },
+    {
+      "name": "anyio",
+      "installed": "4.16.0",
+      "queried": "4.16.0",
+      "path": "optional models",
+      "matches": []
+    },
+    {
+      "name": "c2pa-python",
+      "installed": "0.38.0",
+      "queried": "0.38.0",
+      "path": "demo and models",
+      "matches": []
+    },
+    {
+      "name": "certifi",
+      "installed": "2026.11.20",
+      "queried": "2026.11.20",
+      "path": "demo and models",
+      "matches": []
+    },
+    {
+      "name": "cffi",
+      "installed": "2.1.1",
+      "queried": "2.1.1",
+      "path": "demo and models",
+      "matches": []
+    },
+    {
+      "name": "charset-normalizer",
+      "installed": "3.5.3",
+      "queried": "3.5.3",
+      "path": "demo and models",
+      "matches": []
+    },
+    {
+      "name": "click",
+      "installed": "8.5.1",
+      "queried": "8.5.1",
+      "path": "optional models",
+      "matches": []
+    },
+    {
+      "name": "colorama",
+      "installed": "0.4.6",
+      "queried": "0.4.6",
+      "path": "optional models",
+      "matches": []
+    },
+    {
+      "name": "cryptography",
+      "installed": "50.0.2",
+      "queried": "50.0.2",
+      "path": "demo and models",
+      "matches": []
+    },
+    {
+      "name": "filelock",
+      "installed": "4.3.2",
+      "queried": "4.3.2",
+      "path": "optional models",
+      "matches": []
+    },
+    {
+      "name": "fsspec",
+      "installed": "2026.9.0",
+      "queried": "2026.9.0",
+      "path": "optional models",
+      "matches": []
+    },
+    {
+      "name": "h11",
+      "installed": "0.16.0",
+      "queried": "0.16.0",
+      "path": "optional models",
+      "matches": []
+    },
+    {
+      "name": "hf-xet",
+      "installed": "1.8.0",
+      "queried": "1.8.0",
+      "path": "optional models",
+      "matches": []
+    },
+    {
+      "name": "httpcore2",
+      "installed": "2.17.0",
+      "queried": "2.17.0",
+      "path": "optional models",
+      "matches": []
+    },
+    {
+      "name": "httpx2",
+      "installed": "2.17.0",
+      "queried": "2.17.0",
+      "path": "optional models",
+      "matches": []
+    },
+    {
+      "name": "huggingface-hub",
+      "installed": "2.5.0",
+      "queried": "2.5.0",
+      "path": "optional models",
+      "matches": []
+    },
+    {
+      "name": "idna",
+      "installed": "3.20",
+      "queried": "3.20",
+      "path": "demo and models",
+      "matches": []
+    },
+    {
+      "name": "jinja2",
+      "installed": "3.1.6",
+      "queried": "3.1.6",
+      "path": "optional models",
+      "matches": []
+    },
+    {
+      "name": "markdown-it-py",
+      "installed": "4.3.0",
+      "queried": "4.3.0",
+      "path": "optional models",
+      "matches": []
+    },
+    {
+      "name": "markupsafe",
+      "installed": "3.0.4",
+      "queried": "3.0.4",
+      "path": "optional models",
+      "matches": []
+    },
+    {
+      "name": "mdurl",
+      "installed": "0.1.2",
+      "queried": "0.1.2",
+      "path": "optional models",
+      "matches": []
+    },
+    {
+      "name": "mpmath",
+      "installed": "1.3.0",
+      "queried": "1.3.0",
+      "path": "optional models",
+      "matches": []
+    },
+    {
+      "name": "networkx",
+      "installed": "3.7",
+      "queried": "3.7",
+      "path": "optional models",
+      "matches": []
+    },
+    {
+      "name": "numpy",
+      "installed": "2.5.5",
+      "queried": "2.5.5",
+      "path": "optional models",
+      "matches": []
+    },
+    {
+      "name": "packaging",
+      "installed": "26.4",
+      "queried": "26.4",
+      "path": "optional models",
+      "matches": []
+    },
+    {
+      "name": "pillow",
+      "installed": "13.0.0",
+      "queried": "13.0.0",
+      "path": "demo and models",
+      "matches": []
+    },
+    {
+      "name": "pip",
+      "installed": "26.3",
+      "queried": "26.3",
+      "path": "installer",
+      "matches": []
+    },
+    {
+      "name": "pycparser",
+      "installed": "3.12",
+      "queried": "3.12",
+      "path": "demo and models",
+      "matches": []
+    },
+    {
+      "name": "pydantic",
+      "installed": "2.14.4",
+      "queried": "2.14.4",
+      "path": "optional models",
+      "matches": []
+    },
+    {
+      "name": "pydantic-core",
+      "installed": "2.50.5",
+      "queried": "2.50.5",
+      "path": "optional models",
+      "matches": []
+    },
+    {
+      "name": "pygments",
+      "installed": "2.21.0",
+      "queried": "2.21.0",
+      "path": "optional models",
+      "matches": []
+    },
+    {
+      "name": "pyyaml",
+      "installed": "6.0.4",
+      "queried": "6.0.4",
+      "path": "optional models",
+      "matches": []
+    },
+    {
+      "name": "regex",
+      "installed": "2026.11.30",
+      "queried": "2026.11.30",
+      "path": "optional models",
+      "matches": []
+    },
+    {
+      "name": "requests",
+      "installed": "2.34.2",
+      "queried": "2.34.2",
+      "path": "demo and models",
+      "matches": []
+    },
+    {
+      "name": "rich",
+      "installed": "15.0.0",
+      "queried": "15.0.0",
+      "path": "optional models",
+      "matches": []
+    },
+    {
+      "name": "safetensors",
+      "installed": "0.8.0",
+      "queried": "0.8.0",
+      "path": "optional models",
+      "matches": []
+    },
+    {
+      "name": "setuptools",
+      "installed": "84.2.1",
+      "queried": "84.2.1",
+      "path": "optional models",
+      "matches": []
+    },
+    {
+      "name": "shellingham",
+      "installed": "1.5.4",
+      "queried": "1.5.4",
+      "path": "optional models",
+      "matches": []
+    },
+    {
+      "name": "sympy",
+      "installed": "1.14.0",
+      "queried": "1.14.0",
+      "path": "optional models",
+      "matches": []
+    },
+    {
+      "name": "tokenizers",
+      "installed": "0.23.3",
+      "queried": "0.23.3",
+      "path": "optional models",
+      "matches": []
+    },
+    {
+      "name": "toml",
+      "installed": "0.10.2",
+      "queried": "0.10.2",
+      "path": "demo and models",
+      "matches": []
+    },
+    {
+      "name": "torch",
+      "installed": "2.14.1+cu126",
+      "queried": "2.14.1",
+      "path": "optional models",
+      "matches": []
+    },
+    {
+      "name": "tqdm",
+      "installed": "4.70.1",
+      "queried": "4.70.1",
+      "path": "optional models",
+      "matches": []
+    },
+    {
+      "name": "transformers",
+      "installed": "5.24.1",
+      "queried": "5.24.1",
+      "path": "optional models",
+      "matches": []
+    },
+    {
+      "name": "truststore",
+      "installed": "0.10.5",
+      "queried": "0.10.5",
+      "path": "optional models",
+      "matches": []
+    },
+    {
+      "name": "typer",
+      "installed": "0.29.3",
+      "queried": "0.29.3",
+      "path": "optional models",
+      "matches": []
+    },
+    {
+      "name": "typing-extensions",
+      "installed": "4.16.0",
+      "queried": "4.16.0",
+      "path": "optional models",
+      "matches": []
+    },
+    {
+      "name": "typing-inspection",
+      "installed": "0.4.5",
+      "queried": "0.4.5",
+      "path": "optional models",
+      "matches": []
+    },
+    {
+      "name": "urllib3",
+      "installed": "2.8.0",
+      "queried": "2.8.0",
+      "path": "demo and models",
+      "matches": []
+    }
+  ]
+}

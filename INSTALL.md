@@ -39,15 +39,43 @@ proxy. Double-click `Start-Litmus-Demo.cmd` for this model-free environment.
 
 ## Optional text-origin setup
 
+### Updated GPU candidate (uncalibrated)
+
+On Windows AMD64 with CPython 3.13, install the hash-pinned CUDA 12.6
+candidate wheels in a new environment. This profile can report raw scores.
+The historical decision threshold is unavailable because the runtime identity
+changed. The tested PyTorch wheel is about 2.6 GB.
+
+```powershell
+py -3.13 -m venv .venv-updated
+.venv-updated\Scripts\python.exe -m pip install --only-binary=:all: pip==26.3
+.venv-updated\Scripts\python.exe -m pip install -r requirements-windows-cu126.txt
+.venv-updated\Scripts\python.exe -m pip install --no-deps -e .
+.venv-updated\Scripts\python.exe -m pip check
+.venv-updated\Scripts\python.exe -m litmus.cli analyze eval/inputs/r1b2/len512_00.txt --models-dir models --text-origin binoculars --device cuda
+```
+
+Use local model files matching the manifest; the setup section below covers
+acquisition. See [compatibility results and remaining gate](docs/security/runtime-audit-v1.md).
+The model extra selects the updated libraries. On Windows, use the wheel lock above
+to select the CUDA build. The original requirements.lock remains available for
+calibrated historical reproduction.
+
+### Calibrated historical reproduction
+
 The accepted profile uses an NVIDIA GeForce RTX 4060 Laptop GPU, NVIDIA driver
 572.60, PyTorch 2.6.0+cu124, Windows, and the pinned model/tokenizer revisions.
 The full exact profile is recorded in `eval/freezes/r1f_freeze.json`. CPU
 fallback is not supported. Matching only the GPU name is not enough to apply
 the accepted calibration; Litmus checks the complete scoring configuration.
 
-For source-checkout use, install the pinned environment and editable package:
+For historical reproduction, start with an empty virtual environment. Upgrade its
+installer before resolving the frozen packages. The research dependency lock
+retains the accepted numerical environment and still has advisory matches.
 
 ```powershell
+py -3.13 -m venv .venv
+.venv\Scripts\python.exe -m pip install --only-binary=:all: pip==26.3
 .venv\Scripts\python.exe -m pip install -r requirements.lock
 .venv\Scripts\python.exe -m pip install --no-deps -e .
 .venv\Scripts\python.exe -m pip check

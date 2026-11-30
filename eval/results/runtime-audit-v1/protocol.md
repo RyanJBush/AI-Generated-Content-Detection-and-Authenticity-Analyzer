@@ -1,0 +1,7 @@
+# Runtime comparison protocol v1
+
+Baseline: commit 8d56421c3b2071d8dc808be3e4ce6a392bdda2ed, Windows x64, driver 572.60 and the archived CUDA 12.4 model profile. Candidate: CUDA 12.6 build of torch 2.14.1, transformers 5.24.1, filelock 4.3.2 and pip 26.3, in a separate environment. The installed NVIDIA driver and 20 files under the two pinned model revisions must remain unchanged.
+
+The scored input is the existing constructed 512-token preflight fixture, eval/inputs/r1b2/len512_00.txt. Verify its SHA-256 against eval/results/r1f/preflight_a.json. Run the cold CLI with the same explicit CUDA device and model directory in each environment. Compare score, finite statistics, profile hash, reasons and threshold application. The historical configuration must reproduce the stored score exactly. The candidate must return an uncalibrated result if its profile differs. Keep the observed difference at full precision; this single constructed input cannot establish general equivalence.
+
+Run the read-only release verifier with stored scores and bootstrap draws. Never rescore the historical RAID texts. Query OSV for the installed runtime dependency closure and pip, recording findings separately for demo, frozen and candidate environments. Full runtime replacement requires a compatible scored result, passing checks and a separately calibrated profile before advertising calibrated performance. Preserve failed candidate attempts as evidence.

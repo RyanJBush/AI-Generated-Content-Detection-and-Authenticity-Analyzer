@@ -1,0 +1,297 @@
+{
+  "profile": "frozen",
+  "retrieved_utc": "2026-11-30T20:29:20.787644+00:00",
+  "source": "https://api.osv.dev/v1/querybatch",
+  "python": "3.13.7",
+  "platform": "Windows",
+  "packages": [
+    {
+      "name": "c2pa-python",
+      "installed": "0.38.0",
+      "queried": "0.38.0",
+      "path": "demo and models",
+      "matches": []
+    },
+    {
+      "name": "certifi",
+      "installed": "2026.10.23",
+      "queried": "2026.10.23",
+      "path": "demo and models",
+      "matches": []
+    },
+    {
+      "name": "cffi",
+      "installed": "2.1.1",
+      "queried": "2.1.1",
+      "path": "demo and models",
+      "matches": []
+    },
+    {
+      "name": "charset-normalizer",
+      "installed": "3.5.2",
+      "queried": "3.5.2",
+      "path": "demo and models",
+      "matches": []
+    },
+    {
+      "name": "colorama",
+      "installed": "0.4.6",
+      "queried": "0.4.6",
+      "path": "optional models",
+      "matches": []
+    },
+    {
+      "name": "cryptography",
+      "installed": "50.0.2",
+      "queried": "50.0.2",
+      "path": "demo and models",
+      "matches": []
+    },
+    {
+      "name": "filelock",
+      "installed": "3.32.3",
+      "queried": "3.32.3",
+      "path": "optional models",
+      "matches": [
+        "GHSA-567q-5qvw-pf92",
+        "GHSA-6627-m3xw-93mp",
+        "GHSA-69hj-f68j-2879",
+        "GHSA-8mx5-7m5m-r77g",
+        "GHSA-9c4x-gm8v-wgc4",
+        "GHSA-9vhv-jxww-xfm5",
+        "GHSA-cwqr-hh33-gh44",
+        "GHSA-fq56-3cx3-fjxp",
+        "GHSA-j8f7-rjxc-mr56",
+        "GHSA-m462-7rxw-wvpg",
+        "GHSA-rfpc-qcw5-3pc4",
+        "GHSA-v4x8-3wr5-3wq8"
+      ]
+    },
+    {
+      "name": "fsspec",
+      "installed": "2026.7.0",
+      "queried": "2026.7.0",
+      "path": "optional models",
+      "matches": []
+    },
+    {
+      "name": "huggingface-hub",
+      "installed": "0.36.2",
+      "queried": "0.36.2",
+      "path": "optional models",
+      "matches": []
+    },
+    {
+      "name": "idna",
+      "installed": "3.20",
+      "queried": "3.20",
+      "path": "demo and models",
+      "matches": []
+    },
+    {
+      "name": "jinja2",
+      "installed": "3.1.6",
+      "queried": "3.1.6",
+      "path": "optional models",
+      "matches": []
+    },
+    {
+      "name": "markupsafe",
+      "installed": "3.0.3",
+      "queried": "3.0.3",
+      "path": "optional models",
+      "matches": []
+    },
+    {
+      "name": "mpmath",
+      "installed": "1.3.0",
+      "queried": "1.3.0",
+      "path": "optional models",
+      "matches": []
+    },
+    {
+      "name": "networkx",
+      "installed": "3.6.1",
+      "queried": "3.6.1",
+      "path": "optional models",
+      "matches": []
+    },
+    {
+      "name": "numpy",
+      "installed": "2.5.4",
+      "queried": "2.5.4",
+      "path": "optional models",
+      "matches": []
+    },
+    {
+      "name": "packaging",
+      "installed": "26.3",
+      "queried": "26.3",
+      "path": "optional models",
+      "matches": []
+    },
+    {
+      "name": "pillow",
+      "installed": "13.0.0",
+      "queried": "13.0.0",
+      "path": "demo and models",
+      "matches": []
+    },
+    {
+      "name": "pip",
+      "installed": "25.2",
+      "queried": "25.2",
+      "path": "installer",
+      "matches": [
+        "GHSA-4xh5-x5gv-qwph",
+        "GHSA-58qw-9mgm-455v",
+        "GHSA-6vgw-5pg2-w6jp",
+        "GHSA-jp4c-xjxw-mgf9",
+        "GHSA-qwm4-qh6w-59xr",
+        "GHSA-wf93-45jw-7689",
+        "PYSEC-2026-1795",
+        "PYSEC-2026-1796",
+        "PYSEC-2026-196",
+        "PYSEC-2026-2875",
+        "PYSEC-2026-2876",
+        "PYSEC-2026-3721"
+      ]
+    },
+    {
+      "name": "pycparser",
+      "installed": "3.12",
+      "queried": "3.12",
+      "path": "demo and models",
+      "matches": []
+    },
+    {
+      "name": "pyyaml",
+      "installed": "6.0.3",
+      "queried": "6.0.3",
+      "path": "optional models",
+      "matches": []
+    },
+    {
+      "name": "regex",
+      "installed": "2026.9.29",
+      "queried": "2026.9.29",
+      "path": "optional models",
+      "matches": []
+    },
+    {
+      "name": "requests",
+      "installed": "2.34.2",
+      "queried": "2.34.2",
+      "path": "demo and models",
+      "matches": []
+    },
+    {
+      "name": "safetensors",
+      "installed": "0.8.0",
+      "queried": "0.8.0",
+      "path": "optional models",
+      "matches": []
+    },
+    {
+      "name": "setuptools",
+      "installed": "84.2.1",
+      "queried": "84.2.1",
+      "path": "optional models",
+      "matches": []
+    },
+    {
+      "name": "sympy",
+      "installed": "1.13.1",
+      "queried": "1.13.1",
+      "path": "optional models",
+      "matches": []
+    },
+    {
+      "name": "tokenizers",
+      "installed": "0.22.2",
+      "queried": "0.22.2",
+      "path": "optional models",
+      "matches": []
+    },
+    {
+      "name": "toml",
+      "installed": "0.10.2",
+      "queried": "0.10.2",
+      "path": "demo and models",
+      "matches": []
+    },
+    {
+      "name": "torch",
+      "installed": "2.6.0+cu124",
+      "queried": "2.6.0",
+      "path": "optional models",
+      "matches": [
+        "GHSA-3749-ghw9-m3mg",
+        "GHSA-63cw-57p8-fm3p",
+        "GHSA-887c-mr87-cxwp",
+        "GHSA-c678-jfcj-6jmf",
+        "GHSA-f4hp-rmr7-r7v8",
+        "GHSA-qfhq-4f3w-5fph",
+        "GHSA-rrmf-rvhw-rf47",
+        "GHSA-vgrw-7cvw-pwgx",
+        "GHSA-x3gm-94wq-g975",
+        "PYSEC-2025-191",
+        "PYSEC-2025-198",
+        "PYSEC-2025-199",
+        "PYSEC-2025-200",
+        "PYSEC-2025-201",
+        "PYSEC-2025-202",
+        "PYSEC-2025-203",
+        "PYSEC-2025-204",
+        "PYSEC-2025-205",
+        "PYSEC-2025-206",
+        "PYSEC-2025-207",
+        "PYSEC-2025-208",
+        "PYSEC-2025-209",
+        "PYSEC-2026-139",
+        "PYSEC-2026-1970",
+        "PYSEC-2026-2286"
+      ]
+    },
+    {
+      "name": "tqdm",
+      "installed": "4.70.1",
+      "queried": "4.70.1",
+      "path": "optional models",
+      "matches": []
+    },
+    {
+      "name": "transformers",
+      "installed": "4.57.6",
+      "queried": "4.57.6",
+      "path": "optional models",
+      "matches": [
+        "GHSA-29pf-2h5f-8g72",
+        "GHSA-69w3-r845-3855",
+        "GHSA-fgcw-684q-jj6r",
+        "GHSA-x9r9-c232-4q39",
+        "GHSA-xrqw-3rrv-vx5w",
+        "PYSEC-2025-217",
+        "PYSEC-2026-2288",
+        "PYSEC-2026-2289",
+        "PYSEC-2026-2290",
+        "PYSEC-2026-3929",
+        "PYSEC-2026-4174"
+      ]
+    },
+    {
+      "name": "typing-extensions",
+      "installed": "4.16.0",
+      "queried": "4.16.0",
+      "path": "optional models",
+      "matches": []
+    },
+    {
+      "name": "urllib3",
+      "installed": "2.8.0",
+      "queried": "2.8.0",
+      "path": "demo and models",
+      "matches": []
+    }
+  ]
+}
