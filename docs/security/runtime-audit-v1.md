@@ -4,7 +4,7 @@ The model-free Windows demo installed cleanly on Python 3.13.7. OSV returned zer
 
 ## Scope and execution paths
 
-The new scanner walks installed distribution metadata from the two declared core requirements. For the frozen model profile it adds the declared model extra, resolves dependency markers on the running platform and includes the installed pip separately. It submits only public package names and versions. It strips the local CUDA suffix for PyPI matching and records both versions. Development-only tools are outside this inventory. Native libraries and driver advisories need a separate assessment.
+The new scanner walks installed distribution metadata from the two declared core requirements. The frozen model profile uses the original torch and transformers pins from requirements.lock. The updated profile uses the current project model extra. Both resolve dependency markers on the running platform and include the installed pip separately. It submits only public package names and versions. It strips the local CUDA suffix for PyPI matching and records both versions. Development-only tools are outside this inventory. Native libraries and driver advisories need a separate assessment.
 
 | Dated installation | Packages including pip | Returned OSV records |
 |---|---:|---:|
