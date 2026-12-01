@@ -1,0 +1,28 @@
+name: Model-free release checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  release:
+    runs-on: windows-latest
+    steps:
+      - name: Preserve LF bytes in frozen evidence
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+      - name: Install core package
+        run: |
+          python -m pip install --only-binary=:all: pip==26.3
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python -m pip install -e . pytest==9.1.1
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python -m pip check
+      - name: Run model-free suite
+        run: python -m pytest -q --ignore=tests/test_binoculars_math.py --ignore=tests/test_profile_validation.py --ignore=tests/test_r1a_models.py --ignore=tests/test_r1b1_real.py
+      - name: Reassemble historical metrics from saved scores and draws
+        run: python scripts/verify_r1_release.py --metrics
