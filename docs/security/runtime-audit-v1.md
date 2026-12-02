@@ -61,9 +61,10 @@ python -m pytest -m slow tests/test_cold_origin_cli.py
 python -m pytest -q
 ```
 
-The model-free suite leaves out the same four torch-dependent test modules as the historical audit. `tests/conftest.py` skips them automatically when torch is not installed and names them in the pytest header, so plain `pytest` works in a core-only environment. `requirements-model-free.txt` hash-pins the verified model-free closure (runtime plus pytest); hosted CI installs from it:
+The model-free suite leaves out the same four torch-dependent test modules as the historical audit. `tests/conftest.py` skips them automatically when torch is not installed and names them in the pytest header, so plain `pytest` works in a core-only environment. `requirements-model-free.txt` hash-pins the verified model-free closure (runtime plus pytest); hosted CI installs from it after installing the hash-pinned pip 26.3 from `requirements-pip.txt`:
 
 ```powershell
+python -m pip install --require-hashes --only-binary=:all: -r requirements-pip.txt
 python -m pip install -r requirements-model-free.txt
 python -m pip install --no-deps -e .
 python -m pytest -q
