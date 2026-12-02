@@ -32,6 +32,20 @@ The optional model extra now selects torch 2.14.1, transformers 5.24.1 and filel
 
 The [candidate receipt](../../eval/results/runtime-audit-v1/candidate.json) records zero OSV matches among 50 installed distributions. The calibrated CUDA 12.4 path still has findings. Calibrated use of the updated profile requires a separately frozen development/calibration protocol and a fresh final evaluation. The R1 metrics above continue to describe the historical profile.
 
+### CUDA 12.6 development calibration (frozen, not applied)
+
+The R1-F development protocol was rerun on the candidate profile at implementation commit `8e32329`. Both preflights matched configuration hash `66790b4d…`. All 1,484 development rows scored with zero failures, and the repeat audit and verification passed. The freeze reassembled byte-identically ([freeze](../../eval/freezes/r1f_cu126_freeze.json), [run](../../eval/results/r1f/cu126/)). No test-split text was read.
+
+| Measure (development split) | Historical CUDA 12.4 | CUDA 12.6 candidate |
+|---|---|---|
+| Threshold `threshold_c` | −0.9272342324256897 | −0.9272342920303345 |
+| Human rows above threshold | 14 / 298 (0.0470) | 14 / 298 (0.0470) |
+| Flagged attack / machine rows | 526 / 195 | 526 / 195 |
+
+The [row comparison](../../eval/results/r1f/cu126/historical_comparison.json) found 0 flag disagreements across 1,484 rows. The largest absolute score difference was 8.94e-7, and 278 rows were identical. Produce it with `scripts/compare_r1f_runs.py`.
+
+The freeze records `historical_transfer_compliance_proven: false`, and no held-out evaluation of this profile exists. The artifact is therefore stored in [`eval/calibrations-pending/`](../../eval/calibrations-pending/README.md), which Litmus does not read. The candidate keeps reporting inconclusive origin results until a separately approved R1-G evaluation promotes it.
+
 ## Reproduction
 
 Use an LF checkout with full Git history and the setup instructions in [INSTALL.md](../../INSTALL.md). Save output in a fresh directory. From the repository root, in the environment being tested:

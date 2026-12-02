@@ -47,6 +47,9 @@ On Windows AMD64 with CPython 3.13, install the hash-pinned CUDA 12.6
 candidate wheels in a new environment. This profile can report raw scores.
 The historical decision threshold is unavailable because the runtime identity
 changed. The tested PyTorch wheel is about 2.6 GB.
+A development-only calibration for this profile is frozen in
+`eval/calibrations-pending/` and is not applied; see
+`docs/security/runtime-audit-v1.md`.
 
 ```powershell
 py -3.13 -m venv .venv-updated
