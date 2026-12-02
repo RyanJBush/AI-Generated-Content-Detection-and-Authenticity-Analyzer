@@ -1,0 +1,26 @@
+{
+  "status": "PASS",
+  "schema": "litmus-cu126-implementation-checks/v1",
+  "purpose": "implementation checks for the dev-only R1-F recalibration of the updated cu126 profile; no held-out access",
+  "evidence": {
+    "frozen": {
+      "path": "eval/results/runtime-audit-v1/gpu-suite-frozen.json",
+      "sha256": "0298dcb15bb9a5e697c784d5b4213d38b7a9849e33f8649fbb5a694d840c5c58"
+    },
+    "candidate": {
+      "path": "eval/results/runtime-audit-v1/gpu-suite-candidate.json",
+      "sha256": "d8a1cbdf890f8a368ea17e5cd7af02d21a4d029030509bb14f9b6b8f0294b276"
+    }
+  },
+  "suite_commit": "076dc707bc5b3ebdd08ef78084db2b0afb5ef9f2",
+  "candidate_runtime": {
+    "torch": "2.14.1+cu126",
+    "torch_cuda": "12.6",
+    "transformers": "5.24.1",
+    "gpu_and_driver": "NVIDIA GeForce RTX 4060 Laptop GPU, 572.60"
+  },
+  "known_limits": [
+    "tokenizer-only data preparation is not certified on transformers 5 (skipped)",
+    "slow files run one per process"
+  ]
+}

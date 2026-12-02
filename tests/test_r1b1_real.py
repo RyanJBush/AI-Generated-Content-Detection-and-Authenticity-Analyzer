@@ -251,15 +251,18 @@ def test_initialize_cuda_then_configure_is_incomplete():
 
 
 def test_committed_calibration_applies_only_to_its_profile(pair):
-    """The committed R1-F artifact calibrates exactly one scoring configuration."""
+    """Each committed R1-F artifact calibrates exactly its own scoring configuration."""
     from litmus.scorer.calibration import default_calibrations_dir
 
-    (artifact,) = sorted(default_calibrations_dir().glob("r1f_*_alpha005.json"))
-    frozen_hash = artifact.name.split("_")[1]
+    hashes = {
+        p.name.split("_")[1]
+        for p in default_calibrations_dir().glob("r1f_*_alpha005.json")
+    }
+    assert hashes
     a = BinocularsAnalyzer(device="cuda")
     a._pair = pair
     ev = a(MEDIUM_TEXT)
-    if ev.details["scoring_config_hash"] == frozen_hash:
+    if ev.details["scoring_config_hash"] in hashes:
         assert ev.calibration is not None and NO_CALIBRATION not in ev.reasons
         assert ev.result.value in ("supports_ai", "no_signal")
     else:
