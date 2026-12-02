@@ -47,10 +47,12 @@ python -m pytest -m slow tests/test_cold_origin_cli.py
 python -m pytest -q
 ```
 
-The selected model-free suite excludes the same four torch-dependent test modules as the historical audit. Run it in the demo venv with pytest 9.1.1 installed:
+The model-free suite leaves out the same four torch-dependent test modules as the historical audit. `tests/conftest.py` skips them automatically when torch is not installed and names them in the pytest header, so plain `pytest` works in a core-only environment. `requirements-model-free.txt` hash-pins the verified model-free closure (runtime plus pytest); hosted CI installs from it:
 
 ```powershell
-python -m pytest -q --ignore=tests/test_binoculars_math.py --ignore=tests/test_profile_validation.py --ignore=tests/test_r1a_models.py --ignore=tests/test_r1b1_real.py
+python -m pip install -r requirements-model-free.txt
+python -m pip install --no-deps -e .
+python -m pytest -q
 ```
 
 The clean wheel also produced CLI reports for the constructed quality-text and signed-image fixtures. The pinned environment passed 885 default tests, and the new cold CUDA regression test passed separately. The clean selected suite passed 752 tests. The updated CUDA candidate also passed all 885 default tests and the cold-process GPU test after an editable install. Its initial four isolated-import failures occurred when the package had only been placed on PYTHONPATH. Query the updated model environment with `python scripts/audit_runtime.py candidate candidate-audit.json`.

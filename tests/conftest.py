@@ -1,9 +1,31 @@
 import http.server
+import importlib.util
 import threading
 
 import pytest
 
 from litmus.offline import socket_guard
+
+# Modules that import torch (directly or inside tests). A core-only install
+# (`pip install -e .`, no [models] extra) skips them so plain `pytest` works.
+TORCH_MODULES = (
+    "test_binoculars_math.py",
+    "test_profile_validation.py",
+    "test_r1a_models.py",
+    "test_r1b1_real.py",
+)
+HAVE_TORCH = importlib.util.find_spec("torch") is not None
+collect_ignore = [] if HAVE_TORCH else list(TORCH_MODULES)
+
+
+def pytest_report_header(config):
+    if HAVE_TORCH:
+        return "litmus: torch available; model test modules collected"
+    return (
+        "litmus: torch not installed; not collected: "
+        + ", ".join(TORCH_MODULES)
+        + " (install the [models] extra to run them)"
+    )
 
 
 @pytest.fixture(autouse=True)

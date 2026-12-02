@@ -18,7 +18,9 @@ py -3.13 -m venv .venv-ui
 ```
 
 Use a new `.venv-ui` for this model-free demo; preserve the frozen research
-`.venv`. The isolated demo and pip 26.2.2 were checked on 2026-11-02. Its 12
+`.venv`. For a hash-locked install of the same closure (plus pytest), run
+`pip install -r requirements-model-free.txt` then `pip install --no-deps .`
+instead of the plain `pip install .`; hosted CI uses this lock. The isolated demo and pip 26.2.2 were checked on 2026-11-02. Its 12
 third-party packages returned no OSV advisory matches that day; this does not
 clear the optional model stack. See [verification](docs/ISSUE-VERIFICATION.md).
 
