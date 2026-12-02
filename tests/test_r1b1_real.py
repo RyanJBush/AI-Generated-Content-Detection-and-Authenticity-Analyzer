@@ -49,10 +49,24 @@ def pair():
 
 
 @pytest.fixture(scope="module")
-def analyzer(pair):
-    a = BinocularsAnalyzer(device="cuda")
+def analyzer(pair, tmp_path_factory):
+    # An empty calibrations directory exercises the uncalibrated path on every
+    # runtime profile; test_committed_calibration_applies_only_to_its_profile
+    # covers the committed R1-F artifact.
+    a = BinocularsAnalyzer(
+        device="cuda", calibrations_dir=tmp_path_factory.mktemp("no_calibrations")
+    )
     a._pair = pair
     return a
+
+
+@pytest.fixture
+def no_default_calibrations(monkeypatch, tmp_path):
+    from litmus.scorer import calibration
+
+    empty = tmp_path / "no_calibrations"
+    empty.mkdir()
+    monkeypatch.setattr(calibration, "default_calibrations_dir", lambda: empty)
 
 
 def test_effective_settings_read_back(pair):
@@ -101,8 +115,9 @@ def test_medium_text_uncalibrated_evidence(analyzer):
     assert sw["scored_char_range"] == [0, len(MEDIUM_TEXT)]
     assert len(ev.details["scoring_config_hash"]) == 64
     assert ev.details["scoring_config"]["source_files"] == list(SOURCE_FILES) == [
-        "src/litmus/config.py", "src/litmus/ingestion.py",
-        "src/litmus/scorer/analyzer.py", "src/litmus/scorer/binoculars.py",
+        "src/litmus/calibration_run.py", "src/litmus/config.py",
+        "src/litmus/ingestion.py", "src/litmus/scorer/analyzer.py",
+        "src/litmus/scorer/binoculars.py", "src/litmus/scorer/calibration.py",
         "src/litmus/scorer/identity.py", "src/litmus/scorer/loader.py",
         "src/litmus/scorer/tokenize.py"]
     assert ev.details["execution_profile_complete"] is True
@@ -144,7 +159,9 @@ def test_real_logits_slice_matches_oracle(pair):
             key, got[key], ref[key])
 
 
-def test_cli_binoculars_report_under_offline_guards(tmp_path, capsys):
+def test_cli_binoculars_report_under_offline_guards(
+    tmp_path, capsys, no_default_calibrations
+):
     src = tmp_path / "synthetic.txt"
     src.write_text(MEDIUM_TEXT, encoding="utf-8")
     assert main(["analyze", str(src), "--text-origin", "binoculars",
@@ -162,7 +179,9 @@ def test_cli_binoculars_report_under_offline_guards(tmp_path, capsys):
     details = origin["details"]
     reported = details["scoring_config_hash"]
     assert scoring_config_hash(details["scoring_config"]) == reported
-    assert details["scoring_config"]["torch_version"] == "2.6.0+cu124"
+    import torch
+
+    assert details["scoring_config"]["torch_version"] == torch.__version__
 
 
 def test_cli_real_origin_bytes_identical_with_quality_off_and_on(tmp_path, capsys):
@@ -229,3 +248,20 @@ def test_initialize_cuda_then_configure_is_incomplete():
     out = _run_order("init-first")
     assert out["profile"]["cuda_initialized_before_settings"] is True
     assert out["failures"] == {"cuda_initialized_before_settings": CUDA_ORDER_REASON}
+
+
+def test_committed_calibration_applies_only_to_its_profile(pair):
+    """The committed R1-F artifact calibrates exactly one scoring configuration."""
+    from litmus.scorer.calibration import default_calibrations_dir
+
+    (artifact,) = sorted(default_calibrations_dir().glob("r1f_*_alpha005.json"))
+    frozen_hash = artifact.name.split("_")[1]
+    a = BinocularsAnalyzer(device="cuda")
+    a._pair = pair
+    ev = a(MEDIUM_TEXT)
+    if ev.details["scoring_config_hash"] == frozen_hash:
+        assert ev.calibration is not None and NO_CALIBRATION not in ev.reasons
+        assert ev.result.value in ("supports_ai", "no_signal")
+    else:
+        assert ev.calibration is None and ev.reasons == [NO_CALIBRATION]
+        assert ev.result.value == "inconclusive"

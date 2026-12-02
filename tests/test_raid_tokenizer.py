@@ -11,6 +11,14 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 
 @pytest.mark.slow
 def test_pinned_local_tokenizer_without_weights_cuda_or_network():
+    from importlib.metadata import version
+
+    if int(version("transformers").split(".")[0]) >= 5:
+        pytest.skip(
+            "tokenizer-only data preparation is certified on the frozen stack "
+            "(transformers 4.57.6); transformers 5 AutoTokenizer imports modules "
+            "the no-torch preparation guard forbids"
+        )
     code = """
 import json, pathlib, sys
 from litmus.data_prep.guards import preparation_guards

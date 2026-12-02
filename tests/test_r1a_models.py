@@ -122,10 +122,18 @@ def test_tokenizer_checks(tmp_path):
     assert s["added_tokens_equal"] and s["all_probes_models_agree"]
     assert s["all_probes_call_time_settings_agree"]
     assert s["split_special_tokens_changes_ids_for"] == ["literal_special_tokens"]
-    # Committed results must match a fresh run
+    # Committed results must match a fresh run on the recorded tokenizer stack.
+    # A different transformers release (the updated cu126 profile) may report
+    # other class names and special-token maps; the tokenizer bytes, vocabulary,
+    # added tokens and every probe result must still be identical.
     committed = json.loads((ROOT / "eval" / "results" / "r1a_tokenizer_checks.json")
                            .read_text(encoding="utf-8"))
-    assert committed == result
+    if result["versions"] == committed["versions"]:
+        assert committed == result
+    else:
+        for key in ("tokenizer_json_sha256", "added_tokens", "fixtures", "summary",
+                    "probes"):
+            assert committed[key] == result[key], key
 
 
 def test_compatibility_smoke_cuda(tmp_path):
