@@ -1,0 +1,93 @@
+{
+  "profile": "demo",
+  "retrieved_utc": "2026-11-30T20:29:17.985288+00:00",
+  "source": "https://api.osv.dev/v1/querybatch",
+  "python": "3.13.7",
+  "platform": "Windows",
+  "packages": [
+    {
+      "name": "c2pa-python",
+      "installed": "0.38.0",
+      "queried": "0.38.0",
+      "path": "demo and models",
+      "matches": []
+    },
+    {
+      "name": "certifi",
+      "installed": "2026.11.20",
+      "queried": "2026.11.20",
+      "path": "demo and models",
+      "matches": []
+    },
+    {
+      "name": "cffi",
+      "installed": "2.1.1",
+      "queried": "2.1.1",
+      "path": "demo and models",
+      "matches": []
+    },
+    {
+      "name": "charset-normalizer",
+      "installed": "3.5.3",
+      "queried": "3.5.3",
+      "path": "demo and models",
+      "matches": []
+    },
+    {
+      "name": "cryptography",
+      "installed": "50.0.2",
+      "queried": "50.0.2",
+      "path": "demo and models",
+      "matches": []
+    },
+    {
+      "name": "idna",
+      "installed": "3.20",
+      "queried": "3.20",
+      "path": "demo and models",
+      "matches": []
+    },
+    {
+      "name": "pillow",
+      "installed": "13.0.0",
+      "queried": "13.0.0",
+      "path": "demo and models",
+      "matches": []
+    },
+    {
+      "name": "pip",
+      "installed": "26.2.2",
+      "queried": "26.2.2",
+      "path": "installer",
+      "matches": []
+    },
+    {
+      "name": "pycparser",
+      "installed": "3.12",
+      "queried": "3.12",
+      "path": "demo and models",
+      "matches": []
+    },
+    {
+      "name": "requests",
+      "installed": "2.34.2",
+      "queried": "2.34.2",
+      "path": "demo and models",
+      "matches": []
+    },
+    {
+      "name": "toml",
+      "installed": "0.10.2",
+      "queried": "0.10.2",
+      "path": "demo and models",
+      "matches": []
+    },
+    {
+      "name": "urllib3",
+      "installed": "2.8.0",
+      "queried": "2.8.0",
+      "path": "demo and models",
+      "matches": []
+    }
+  ]
+}

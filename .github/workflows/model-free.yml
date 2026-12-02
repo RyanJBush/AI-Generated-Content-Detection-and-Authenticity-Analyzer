@@ -1,0 +1,30 @@
+name: Model-free release checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  release:
+    runs-on: windows-latest
+    steps:
+      - name: Preserve LF bytes in frozen evidence
+        run: git config --global core.autocrlf false
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+      - name: Install core package
+        run: |
+          python -m pip install --require-hashes --only-binary=:all: -r requirements-pip.txt
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python -m pip install -r requirements-model-free.txt
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python -m pip install --no-deps -e .
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          python -m pip check
+      - name: Run model-free suite (plain pytest; torch modules are skipped by conftest)
+        run: python -m pytest -q
+      - name: Reassemble historical metrics from saved scores and draws
+        run: python scripts/verify_r1_release.py --metrics

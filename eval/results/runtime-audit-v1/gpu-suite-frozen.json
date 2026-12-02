@@ -1,0 +1,84 @@
+{
+  "schema": "litmus-gpu-suite/v1",
+  "label": "frozen",
+  "commit": "076dc707bc5b3ebdd08ef78084db2b0afb5ef9f2",
+  "worktree_dirty_paths": [],
+  "python": "3.13.7",
+  "note": "slow files run one per process; one-process slow runs crashed (0xC0000005) on this laptop",
+  "torch": "2.6.0+cu124",
+  "torch_cuda": "12.4",
+  "transformers": "4.57.6",
+  "gpu_and_driver": "NVIDIA GeForce RTX 4060 Laptop GPU, 572.60",
+  "started_utc": "2026-12-02T00:31:56+00:00",
+  "runs": [
+    {
+      "suite": "default",
+      "command": "python -m pytest -q ",
+      "exit_code": 0,
+      "summary": "885 passed, 23 deselected in 31.61s",
+      "counts": {
+        "passed": 885,
+        "deselected": 23
+      },
+      "failures": [],
+      "skips": []
+    },
+    {
+      "suite": "slow:tests/test_raid_tokenizer.py",
+      "command": "python -m pytest -q -m slow -rs tests/test_raid_tokenizer.py",
+      "exit_code": 0,
+      "summary": "1 passed in 1.91s",
+      "counts": {
+        "passed": 1
+      },
+      "failures": [],
+      "skips": []
+    },
+    {
+      "suite": "slow:tests/test_r1b2_inputs.py",
+      "command": "python -m pytest -q -m slow -rs tests/test_r1b2_inputs.py",
+      "exit_code": 0,
+      "summary": "5 passed, 6 deselected in 5.05s",
+      "counts": {
+        "passed": 5,
+        "deselected": 6
+      },
+      "failures": [],
+      "skips": []
+    },
+    {
+      "suite": "slow:tests/test_r1a_models.py",
+      "command": "python -m pytest -q -m slow -rs tests/test_r1a_models.py",
+      "exit_code": 0,
+      "summary": "5 passed in 42.15s",
+      "counts": {
+        "passed": 5
+      },
+      "failures": [],
+      "skips": []
+    },
+    {
+      "suite": "slow:tests/test_cold_origin_cli.py",
+      "command": "python -m pytest -q -m slow -rs tests/test_cold_origin_cli.py",
+      "exit_code": 0,
+      "summary": "1 passed in 8.31s",
+      "counts": {
+        "passed": 1
+      },
+      "failures": [],
+      "skips": []
+    },
+    {
+      "suite": "slow:tests/test_r1b1_real.py",
+      "command": "python -m pytest -q -m slow -rs tests/test_r1b1_real.py",
+      "exit_code": 0,
+      "summary": "11 passed in 27.37s",
+      "counts": {
+        "passed": 11
+      },
+      "failures": [],
+      "skips": []
+    }
+  ],
+  "finished_utc": "2026-12-02T00:33:58+00:00"
+}

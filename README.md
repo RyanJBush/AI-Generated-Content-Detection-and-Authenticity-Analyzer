@@ -50,7 +50,7 @@ document analysis remain planned.
 
 ## Open Litmus
 
-For a new computer or fresh checkout, follow [INSTALL.md](INSTALL.md) first.
+For a fresh checkout, follow [INSTALL.md](INSTALL.md). The [runtime audit](docs/security/runtime-audit-v1.md) records the clean demo install, optional GPU stack findings, and comparison with the frozen evaluation.
 
 Double-click **Start-Litmus.cmd**, then open **http://127.0.0.1:8765** in your
 browser. Or run this from the project folder:
